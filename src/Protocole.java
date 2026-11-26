@@ -13,11 +13,11 @@ import java.io.IOException;
 public class Protocole {
 	
 	/**
-	 * taille maximale d'un tableau de byte acceptée (=1Mo).
+	 * taille maximale d'un tableau de byte acceptée (=50Mo).
 	 * un tableau de byte trop volumineux sera rejetées pour éviter d'allouer la mémoire
 	 
 	 */
-	public static final int taille_max = 1024 * 1024 ;
+	public static final int taille_max = 50 * 1024 * 1024 ;
 	
 	/**
 	 * Permet d'envoyer la taille du tableau de byte puis son contenu (les octets) à l'autre coté de la connexion
@@ -29,7 +29,7 @@ public class Protocole {
 	public static void envoyer (DataOutputStream out, byte[] donnees) throws IOException {
 		//Vérification de la taille du tableau
 		if (donnees == null || donnees.length > taille_max) {
-			throw new IOException ("Tableau null ou trop volumineux (max :" + taille_max + ")");
+			throw new IllegalArgumentException ("Tableau null ou trop volumineux (max :" + taille_max + ")");
 		}
 		out.writeInt(donnees.length);  // envoie la taille du tableau
 		out.write(donnees);   // envoie le contenu du tableau soit les octets 
